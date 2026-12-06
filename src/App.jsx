@@ -1165,32 +1165,54 @@ const AGENTS_DATA = [
 ];
 
 // ============================================================================
-// CUSTOM SVG BRAND LOGO — KHOTWA (خطوة) ASCENDING STEPS MARK
+// BRAND LOGO — KHOTWA (خطوة) APPROVED ICON & BILINGUAL HORIZONTAL LOCKUPS
 // ============================================================================
 
-function KhotwaLogo({ lang }) {
+const ASSET_BASE = import.meta.env.BASE_URL || './';
+
+function KhotwaLogo({ lang, variant = 'default', className = '' }) {
+  // Full horizontal lockup for the main header navbar (EN LTR / AR RTL)
+    if (variant === 'lockup') {
+    const lockupSrc =
+      lang === 'ar'
+        ? `${ASSET_BASE}khotwa-lockup-ar.jpeg`
+        : `${ASSET_BASE}khotwa-lockup-en.jpeg`;
+
+    return (
+      <div className={`flex items-center select-none ${className}`}>
+        <img
+          src={lockupSrc}
+          alt={lang === 'ar' ? 'خطوة' : 'Khotwa'}
+          className="h-9 sm:h-10 w-auto object-contain shrink-0 mix-blend-multiply"
+          draggable={false}
+        />
+      </div>
+    );
+  }
+
+  // Compact icon-only mark (for small buttons, badges, or tight spaces)
+  if (variant === 'icon') {
+    return (
+      <img
+        src={`${ASSET_BASE}khotwa-icon.png`}
+        alt={lang === 'ar' ? 'خطوة' : 'Khotwa'}
+        className={`w-6 h-6 rounded-md object-contain shrink-0 ${className}`}
+        draggable={false}
+      />
+    );
+  }
+
+  // Default: icon-only mark paired with the existing bilingual wordmark text
   return (
-    <div className="flex items-center gap-2.5 select-none">
-      <svg
+    <div className={`flex items-center gap-2.5 select-none ${className}`}>
+      <img
+        src={`${ASSET_BASE}khotwa-icon.png`}
+        alt={lang === 'ar' ? 'خطوة' : 'Khotwa'}
         width="36"
         height="36"
-        viewBox="0 0 40 40"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0 drop-shadow-sm"
-      >
-        <rect width="40" height="40" rx="11" fill="#0B1F3A" />
-        <rect x="8" y="25" width="9" height="6" rx="2" fill="#334E73" />
-        <rect x="15.5" y="18" width="10" height="6" rx="2" fill="#059669" />
-        <rect x="23" y="11" width="9" height="6" rx="2" fill="#10B981" />
-        <path
-          d="M11 21L18.5 13.5"
-          stroke="#F59E0B"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <circle cx="29.5" cy="8.5" r="2.6" fill="#F59E0B" />
-      </svg>
+        className="w-9 h-9 rounded-[10px] object-contain shrink-0 drop-shadow-sm"
+        draggable={false}
+      />
 
       <div className="leading-tight">
         <div className="flex items-center gap-1.5">
@@ -1212,6 +1234,7 @@ function KhotwaLogo({ lang }) {
     </div>
   );
 }
+
 
 // ============================================================================
 // STATUS BADGE HELPER FOR LIVE BRANCH PULSE
@@ -2810,7 +2833,7 @@ export default function App() {
             onClick={handleGoHome}
             className="text-start focus:outline-none shrink-0"
           >
-            <KhotwaLogo lang={lang} />
+            <KhotwaLogo lang={lang} variant="lockup" />
           </button>
 
           {/* Desktop Navigation — Clean & Scannable */}
